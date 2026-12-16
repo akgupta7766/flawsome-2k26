@@ -86,3 +86,38 @@
     animation: none;
   }
 }
+
+/* Luxury burgundy envelope textures and metallic wax seal */
+.envelope-body {
+  background:
+    radial-gradient(circle at 50% 22%, rgba(94, 15, 22, 0.55) 0%, transparent 65%),
+    linear-gradient(165deg, #3A070B 0%, #260407 55%, #160204 100%);
+  box-shadow:
+    0 34px 90px rgba(0, 0, 0, 0.85),
+    0 0 65px rgba(217, 173, 97, 0.14),
+    inset 0 1px 0 rgba(244, 200, 117, 0.35);
+}
+
+.envelope-flap-front {
+  background: linear-gradient(180deg, #43090E 0%, #2B0408 72%, #1D0305 100%);
+  filter: drop-shadow(0 12px 24px rgba(9, 6, 6, 0.72));
+}
+
+.envelope-flap-inner {
+  background: linear-gradient(180deg, #FFF2DC 0%, #F4E0BC 55%, #D9AD61 100%);
+}
+
+.wax-seal-crest {
+  background: radial-gradient(
+    circle at 32% 30%,
+    #FFF2DC 0%,
+    #F4C875 26%,
+    #D9AD61 62%,
+    #8C6422 100%
+  );
+  box-shadow:
+    0 8px 22px rgba(9, 6, 6, 0.7),
+    0 0 24px rgba(244, 200, 117, 0.35),
+    inset 0 2px 3px rgba(255, 242, 220, 0.65),
+    inset 0 -3px 6px rgba(49, 5, 7, 0.5);
+}

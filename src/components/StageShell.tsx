@@ -1,7 +1,6 @@
 import { ReactNode } from 'react';
 import { motion } from 'motion/react';
 import { ArrowLeft } from 'lucide-react';
-import { EVENT_CONFIG } from '../config/appConfig';
 
 interface StageShellProps {
   stepNumber: number;
@@ -75,7 +74,7 @@ export default function StageShell({
 
       {/* Subtle spoiler-free footer line */}
       <footer className="mx-auto w-full max-w-4xl text-center text-xs tracking-wider text-[#FFF2DC]/50">
-        {EVENT_CONFIG.eventName} · Exclusive Invitation
+        Exclusive Invitation · Unlock the Reveal
       </footer>
     </motion.section>
   );

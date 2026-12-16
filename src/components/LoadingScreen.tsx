@@ -1,5 +1,4 @@
 import { motion } from 'motion/react';
-import { EVENT_CONFIG } from '../config/appConfig';
 
 interface LoadingScreenProps {
   studentName: string;
@@ -28,9 +27,15 @@ export default function LoadingScreen({ studentName }: LoadingScreenProps) {
             transition={{ duration: 3.4, repeat: Infinity, ease: 'linear' }}
             className="h-14 w-14 rounded-full border border-transparent border-b-[#F4C875]/80 border-l-[#FFF2DC]/40"
           />
-          <span className="font-serif-display text-lg font-semibold tracking-widest text-[#F4C875]">
-            2K26
-          </span>
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="#F4C875"
+            aria-hidden="true"
+          >
+            <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" />
+          </svg>
         </div>
 
         <p className="text-xs font-medium tracking-[0.28em] uppercase text-[#D9AD61]">
@@ -38,11 +43,11 @@ export default function LoadingScreen({ studentName }: LoadingScreenProps) {
         </p>
 
         <h2 className="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight text-[#FFF2DC] text-balance">
-          Preparing your premiere pass{studentName ? `, ${studentName.split(' ')[0]}` : ''}
+          Unlocking your secret reveal{studentName ? `, ${studentName.split(' ')[0]}` : ''}
         </h2>
 
         <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#FFF2DC]/70">
-          Confirming your RSVP for {EVENT_CONFIG.eventName}. Please wait a moment without refreshing.
+          Confirming your RSVP before the curtains part. Please wait a moment without refreshing.
         </p>
       </div>
     </motion.section>

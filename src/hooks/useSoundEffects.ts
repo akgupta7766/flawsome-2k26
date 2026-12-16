@@ -52,7 +52,61 @@ export function useSoundEffects() {
     osc.stop(now + 0.06);
   }, [getContext]);
 
-  // Soft velvet curtain sweep + delicate chime when opening the main reveal
+  // Delicate wax-seal & parchment envelope opening shimmer
+  const playEnvelopeOpen = useCallback(async () => {
+    const ctx = await getContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+
+    // Soft crisp paper slide
+    const duration = 0.42;
+    const bufferSize = Math.floor(ctx.sampleRate * duration);
+    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * 0.32;
+    }
+
+    const noise = ctx.createBufferSource();
+    noise.buffer = buffer;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(1100, now);
+    filter.frequency.exponentialRampToValueAtTime(2400, now + 0.2);
+    filter.frequency.exponentialRampToValueAtTime(900, now + duration);
+    filter.Q.value = 1.6;
+
+    const noiseGain = ctx.createGain();
+    noiseGain.gain.setValueAtTime(0.0001, now);
+    noiseGain.gain.linearRampToValueAtTime(0.05, now + 0.08);
+    noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+    noise.connect(filter);
+    filter.connect(noiseGain);
+    noiseGain.connect(ctx.destination);
+    noise.start(now);
+    noise.stop(now + duration);
+
+    // Warm golden reveal chime
+    [587.33, 739.99, 880.0].forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      const t = now + 0.14 + idx * 0.1;
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(0.052, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.72);
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.76);
+    });
+  }, [getContext]);
+
+  // Soft velvet curtain sweep + delicate chime when opening/replaying
   const playCurtainOpen = useCallback(async () => {
     const ctx = await getContext();
     if (!ctx) return;
@@ -260,6 +314,7 @@ export function useSoundEffects() {
     isMuted,
     toggleMute,
     playClick,
+    playEnvelopeOpen,
     playCurtainOpen,
     playPageTurn,
     playUnlock,

@@ -35,6 +35,7 @@ export default function App() {
     isMuted,
     toggleMute,
     playClick,
+    playEnvelopeOpen,
     playCurtainOpen,
     playPageTurn,
     playUnlock,
@@ -98,7 +99,7 @@ export default function App() {
             <CurtainIntro
               key="welcome"
               onStartCurtain={() => {
-                playCurtainOpen().catch(() => {});
+                playEnvelopeOpen().catch(() => {});
               }}
               onReveal={() => goToStage('name')}
             />
