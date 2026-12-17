@@ -2,7 +2,7 @@ export type CourseOption = 'B.Sc Nursing' | 'GNM';
 export type AttendanceStatus = 'Coming' | 'Not Coming';
 
 export const EVENT_CONFIG = {
-  eventName: 'FLAWSOME 2K26',
+  eventName: 'Aaghaz E Safar 2K26',
   eventType: 'Freshers Party',
   organizedBy: 'School of Nursing',
   theme: 'Healing with Heart, Shining like Stars',

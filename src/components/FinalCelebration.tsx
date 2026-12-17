@@ -51,7 +51,7 @@ export default function FinalCelebration({
 
         <p className="mx-auto mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-[#FFF2DC]/90 text-balance">
           {isNotComing
-            ? `Dear ${displayName}, thank you for sharing your response — you will always be warmly remembered as part of the FLAWSOME Family.`
+            ? `Dear ${displayName}, thank you for sharing your response — you will always be warmly remembered as part of the Aaghaz E Safar Family.`
             : `Dear ${displayName}, get ready for an unforgettable celebration.`}
         </p>
 

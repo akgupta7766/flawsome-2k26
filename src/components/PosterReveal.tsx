@@ -170,7 +170,7 @@ export default function PosterReveal({
                   setLightboxOpen(true);
                 }
               }}
-              aria-label="Enlarge official FLAWSOME 2K26 event poster"
+              aria-label="Enlarge official Aaghaz E Safar 2K26 event poster"
               className="group relative overflow-hidden rounded-2xl border border-[#D9AD61]/45 bg-[#090606] p-1.5 sm:p-2 poster-aura transition-transform duration-300 hover:scale-[1.01] focus-visible:outline-none"
             >
               <img
