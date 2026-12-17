@@ -133,9 +133,9 @@ export default function PosterReveal({
         <p className="text-[11px] sm:text-xs font-semibold tracking-[0.26em] sm:tracking-[0.3em] uppercase text-[#F4C875]">
           RSVP CONFIRMED · OFFICIAL PREMIERE REVEAL
         </p>
-        <h2 className="mt-2 text-2xl sm:text-5xl font-semibold tracking-tight text-[#FFF2DC] text-balance">
+        {/* <h2 className="mt-2 text-2xl sm:text-5xl font-semibold tracking-tight text-[#FFF2DC] text-balance">
           {EVENT_CONFIG.eventName} Official Poster
-        </h2>
+        </h2> */}
         {confirmation && (
           <p className="mt-1.5 text-xs sm:text-sm text-[#FFF2DC]/70 tabular-nums">
             Pass {confirmation.registrationId} · {confirmation.studentName} ·{' '}
