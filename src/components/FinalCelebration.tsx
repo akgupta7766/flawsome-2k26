@@ -46,7 +46,7 @@ export default function FinalCelebration({
         </h1>
 
         <p className="mt-3 font-serif-display text-2xl sm:text-3xl italic text-[#FFF2DC]">
-          Welcome to the FLAWSOME Family!
+          Welcome to the Aagaz E Safar!
         </p>
 
         <p className="mx-auto mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-[#FFF2DC]/90 text-balance">
